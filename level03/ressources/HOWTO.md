@@ -240,7 +240,7 @@ The payload is now stored in `0x40408c`.
 Let's summarize :
 
 | Element | Relative address | Address |
-| --- | --- | --- |
+| --- | :---: | ---: |
 | Buffer || 0x7fffffffe1c0 |
 | Saved rip || 0x7fffffffe248 |
 | Base libc || 0x7ffff7c00000 |
