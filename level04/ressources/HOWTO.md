@@ -6,7 +6,7 @@ This level confronts us with 2 new exploits to use : an **uncontrolled format st
 
 ### What is an uncontrolled format string
 
-An **uncontrolled format string** is an exploit where the attacker can inject its own first printf format argument in the *libc* or similar. The first argument in *printf* is very powerful, and if possible, an attacker can get a lot of access to view data in the stack, or even modify it :
+An **uncontrolled format string** occurs when user-controlled input is used directly as the format string of a function such as printf, instead of being passed as a regular string argument. This allows an attacker to use format specifiers to read data from memory or, in certain circumstances, write to memory.. The first argument in *printf* is very powerful, and if possible, an attacker can get a lot of access to view data in the stack, or even modify it :
 - the `%x` format string allows the user to see data in hexadecimal form.
 - `%n$x` allows the user to see the *n*-th argument.
 - `%nx` allows the user to enter *n* characters.
@@ -22,7 +22,7 @@ This command would write *'15'* to the variable `p`. Too great of an access, and
 
 ### What is a GOT overwrite
 
-The **Global Offset Table** (**GOT**) is a section of a program's memory which stores where functions are loaded at runtime. This means that symbols, such as `printf`, have their absolute address registered here. A **GOT overwrite** is the action of modifying this table so that a symbol points to somewhere else. This could obviously be very dangerous with an executable stack, or just pointing to another dangerous linked function such as `execvp`...
+The **Global Offset Table** (**GOT**) is a section of a program's memory which stores where symbols are loaded at runtime. This means that symbols, such as `printf`, have their absolute address registered here. A **GOT overwrite** is the action of modifying this table so that a symbol points to somewhere else. This could obviously be very dangerous with an executable stack, or just pointing to another dangerous linked function such as `execvp`...
 
 ### How to find them
 
@@ -113,7 +113,7 @@ TAG: (nil)
 
 We can see that our `msg` is registered from the 10th variadic argument onwards ! This means that if we write an address in `msg`, we can change its value with the printf exploit with `%n`.
 
-Good ! Let's now search if `execvp` is loaded, and the absolute address of `printf` :
+Good ! The next function being another printf, maybe we can do a GOT overwrite to change its `call`. Because `execvp` and `printf` have similar parameters, we can possibly swap them. Let's now search if `execvp` is loaded, and the absolute address of `printf` :
 
 ```gdb
 (gdb) b main
